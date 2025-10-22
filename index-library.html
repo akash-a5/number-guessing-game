@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>My Movie Library</title>
+  <link rel="stylesheet" href="library.css">
+</head>
+<body>
+  <header class="site-header">
+    <h1>My Movie Library</h1>
+    <p>Quick access to Movies, Cartoons, and Anime you watched</p>
+    <button id="logout-btn" style="position:absolute;top:10px;right:10px;background:#4f8cff;color:#fff;border:none;padding:0.5rem;border-radius:6px;cursor:pointer;">Logout</button>
+  </header>
+
+  <main class="home-grid">
+    <a class="tile" href="movies.html">
+      <img src="https://dummyimage.com/300x200/4f8cff/ffffff&text=Movies" alt="Movies">
+      <span>Movies</span>
+    </a>
+    <a class="tile" href="cartoons.html">
+      <img src="https://dummyimage.com/300x200/6ee7b7/ffffff&text=Cartoons" alt="Cartoons">
+      <span>Cartoons</span>
+    </a>
+    <a class="tile" href="anime.html">
+      <img src="https://dummyimage.com/300x200/ff8aa3/ffffff&text=Anime" alt="Anime">
+      <span>Anime</span>
+    </a>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Akash's Library</p>
+  </footer>
+  <script>
+    if (!localStorage.getItem('loggedIn')) {
+      window.location.href = 'login.html';
+    }
+    document.getElementById('logout-btn').addEventListener('click', function() {
+      localStorage.removeItem('loggedIn');
+      localStorage.removeItem('currentUser');
+      window.location.href = 'login.html';
+    });
+  </script>
+</body>
+</html>
